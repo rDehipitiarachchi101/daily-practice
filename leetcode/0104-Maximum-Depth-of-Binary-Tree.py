@@ -28,3 +28,21 @@ class Solution:
         
         depthCheck(root)
         return maxheight
+
+
+"""
+Solution 2: use self to call the method inside itself
+
+Approach:   self is used when you call a class method inside itself, so maxDepth can be its own recursive helper. Each call returns the depth of its subtree, so there is no shared variable to track.
+Time:       O(n)
+Space:      O(n) worst case (skewed tree), O(log n) for a balanced tree
+
+The self. trick: when a nested helper does need a shared variable, store it as an instance attribute (self.maxheight) instead of a local variable. The helper can read and modify it through self, no nonlocal keyword required.
+"""
+
+
+class Solution:
+    def maxDepth(self, root: TreeNode | None) -> int:
+        if not root:
+            return 0
+        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))
